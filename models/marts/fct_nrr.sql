@@ -6,7 +6,7 @@ select
     sum(coalesce(now_.arr, 0))             as cohort_arr_now,
     sum(coalesce(now_.arr, 0)) / sum(prior.arr) as nrr
 from {{ ref('int_month_ends') }} cur
-join base prior on prior.month_end = last_day(cur.month_end - interval 12 month)
+join base prior on prior.month_end = last_day({% if target.type == 'snowflake' %}dateadd(month, -12, cur.month_end){% else %}cur.month_end - interval 12 month{% endif %})
 left join base now_ on now_.account_id = prior.account_id and now_.month_end = cur.month_end
 where cur.month_end >= date '2024-12-31'
 group by 1

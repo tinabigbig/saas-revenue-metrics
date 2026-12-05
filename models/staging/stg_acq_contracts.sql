@@ -15,5 +15,5 @@ select
     a.seats * a.monthly_fee_per_seat * 12           as net_annual_value,
     'acquired'                                      as book,
     'CAD'                                           as currency   -- assumption: the acquired feed has no currency column; see METRIC_DEFINITIONS.md
-from read_csv_auto('{{ var("raw_path") }}/acq_contracts.csv') a
+from {{ raw_feed('acq_contracts') }} a
 left join {{ ref('plan_map') }} m on m.acq_plan = a.plan   -- left join: an unmapped plan is kept with a null product and caught by the release gate

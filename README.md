@@ -82,3 +82,9 @@ python change_impact/simulate_upstream_change.py
 python change_impact/detect_changes.py --raw data/raw_changed
 python scripts/publish.py changed --vars '{raw_path: data/raw_changed}' --target-path target_changed   # stops at the gates
 ```
+
+## Optional native Snowflake implementation
+
+The same dbt project now supports the `snowflake` target, with typed raw CSV ingestion, adapter-specific calendar/date SQL, and full-row comparison of all eight marts against the original DuckDB build. A dedicated builder role publishes one aggregate finance table only after the build and parity checks succeed. A separate reader role can query the published finance semantic view, not the raw tables. A resource monitor and XS warehouse limit demo warehouse consumption; Cortex usage is separate.
+
+See [Snowflake setup and validation](docs/SNOWFLAKE_SETUP.md). The GitHub Actions workflow checks DuckDB, portability tests, and Snowflake dbt parsing without cloud credentials. Live warehouse, semantic view, RBAC and Cortex results must be recorded separately; the code's presence is not evidence of successful deployment.

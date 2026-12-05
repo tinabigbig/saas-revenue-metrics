@@ -9,3 +9,16 @@ saas_revenue:
       type: duckdb
       path: data/saas_changed.duckdb
       threads: 4
+    snowflake:
+      type: snowflake
+      account: "{{ env_var('SF_ACCOUNT', '') }}"
+      user: "{{ env_var('SF_USER', '') }}"
+      private_key_path: "{{ env_var('SF_KEY_PATH', '') }}"
+      private_key_passphrase: "{{ env_var('DBT_ENV_SECRET_SF_KEY_PASSPHRASE', '') }}"
+      role: SAAS_PORTFOLIO_BUILDER
+      warehouse: SAAS_PORTFOLIO_WH
+      database: "{{ env_var('SF_DATABASE', 'SAAS_PORTFOLIO') }}"
+      schema: "{{ env_var('SF_BUILD_SCHEMA', 'BUILD') }}"
+      threads: 2
+      client_session_keep_alive: false
+      query_tag: SAAS_PORTFOLIO_DBT

@@ -2,7 +2,7 @@
 with ranked as (
     select *,
            row_number() over (partition by invoice_id order by loaded_at desc) as rn
-    from read_csv_auto('{{ var("raw_path") }}/invoices.csv')
+    from {{ raw_feed('invoices') }}
 )
 select
     invoice_id,

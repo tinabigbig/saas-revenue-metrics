@@ -44,3 +44,6 @@ nrr = now.reindex(then.index).fillna(0).sum() / then.sum()
 check("NRR at 2025-12-31 (x1000)", nrr * 1000, con.sql("select nrr*1000 from fct_nrr where month_end = date '2025-12-31'").fetchall()[0][0])
 
 print(f"\n{sum(results)}/{len(results)} checks pass")
+
+if not all(results):
+    raise SystemExit(1)

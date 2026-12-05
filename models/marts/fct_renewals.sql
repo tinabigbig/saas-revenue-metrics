@@ -15,4 +15,4 @@ select
 from expiring e
 left join {{ ref('stg_subscriptions') }} r
   on r.account_id = e.account_id and r.product_code = 'DS'
- and r.change_type = 'renewal' and r.start_date = e.end_date + 1
+ and r.change_type = 'renewal' and r.start_date = {% if target.type == 'snowflake' %}dateadd(day, 1, e.end_date){% else %}e.end_date + 1{% endif %}

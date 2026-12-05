@@ -8,3 +8,12 @@ logs/
 dbt_packages/
 __pycache__/
 .user.yml
+
+.venv/
+.env
+*.p8
+*.pem
+*.key
+snowflake_evidence.json
+target_snowflake/
+.pytest_cache/

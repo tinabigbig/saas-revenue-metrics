@@ -1,0 +1,14 @@
+version: 2
+sources:
+  - name: saas_raw
+    database: "{{ env_var('SF_DATABASE', 'SAAS_PORTFOLIO') }}"
+    schema: "{{ env_var('SF_RAW_SCHEMA', 'RAW') }}"
+    tables:
+      - name: subscriptions
+        identifier: SUBSCRIPTIONS
+      - name: invoices
+        identifier: INVOICES
+      - name: acq_contracts
+        identifier: ACQ_CONTRACTS
+      - name: usage
+        identifier: USAGE

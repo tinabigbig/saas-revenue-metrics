@@ -15,4 +15,4 @@ select
     quantity * list_price_annual * (1 - discount_pct) as net_annual_value,
     'core'                                           as book,
     currency
-from read_csv_auto('{{ var("raw_path") }}/subscriptions.csv', all_varchar = false)
+from {{ raw_feed('subscriptions') }}

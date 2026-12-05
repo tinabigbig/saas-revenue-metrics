@@ -1,0 +1,38 @@
+name: Finance dbt and Snowflake portability checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements-snowflake.txt
+      - run: python -m pytest checks/test_snowflake_port.py -v
+      - run: dbt build --profiles-dir . --target dev
+      - run: python checks/independent_check.py
+      - name: Parse Snowflake target without credentials
+        env:
+          SF_ACCOUNT: placeholder
+          SF_USER: placeholder
+          SF_KEY_PATH: /tmp/not-a-real-key.p8
+          DBT_ENV_SECRET_SF_KEY_PASSPHRASE: placeholder
+        run: dbt parse --profiles-dir . --target snowflake --target-path target_snowflake --no-partial-parse
+      - name: Changed feed must fail a release gate
+        run: |
+          python change_impact/simulate_upstream_change.py
+          if dbt build --profiles-dir . --target changed --vars '{raw_path: data/raw_changed}' --target-path target_changed; then
+            echo "Unexpected success"; exit 1
+          fi
+          python -c 'import json; r=json.load(open("target_changed/run_results.json")); assert any(x["status"]=="fail" and "release_gate_" in x["unique_id"] for x in r["results"]), "Expected release gate failure"'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: offline-dbt-evidence
+          path: |
+            target/run_results.json
+            target_changed/run_results.json
+            target_snowflake/manifest.json
