@@ -34,6 +34,31 @@
   },
   "raw_access_denied": true,
   "smoke_result": "PASS live Snowflake integration (Cortex excluded)",
-  "live_changed_feed": "not tested",
+  "live_changed_feed": {
+    "tested_commit": "6ad492674b730ba7541202c015f50d1bdffc979f",
+    "result": "PASS changed feed blocked by",
+    "raw_counts": {
+      "subscriptions": 624,
+      "invoices": 4392,
+      "acq_contracts": 31,
+      "usage": 2484
+    },
+    "elapsed_seconds": 6.5,
+    "dbt": {
+      "pass": 17,
+      "warn": 0,
+      "error": 3,
+      "skip": 24,
+      "total": 44
+    },
+    "failed_gates": {
+      "release_gate_currency_is_cad": 4,
+      "release_gate_acquired_plans_mapped": 1,
+      "release_gate_billing_frequency_approved": 5
+    },
+    "skipped_gate": "release_gate_no_unclassified_products",
+    "publishing_invoked": false,
+    "serving_checksum_verified": false
+  },
   "cortex": "not tested"
 }

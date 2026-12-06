@@ -63,3 +63,6 @@ To test only the changed feed after a successful baseline (without rerunning the
 python -c 'from scripts.snowflake_smoke import negative_check; negative_check()'
 ```
 This intentionally causes release-gate failures in the isolated changed schemas and does not publish. It overwrites the dbt target_snowflake run artifacts, so retain baseline evidence separately. The baseline evidence JSON is not changed by this command.
+
+### Live changed-feed validation — December 5, 2026 (Toronto)
+User-executed negative_check at commit 6ad492674b730ba7541202c015f50d1bdffc979f loaded 624 subscriptions, 4392 invoices, 31 acquired contracts and 2484 usage records into RAW_CHANGED. The BUILD_CHANGED dbt run completed in 6.50 seconds: PASS=17, WARN=0, ERROR=3, SKIP=24, TOTAL=44. The expected failures were release_gate_currency_is_cad (4 rows), release_gate_acquired_plans_mapped (1 row), release_gate_billing_frequency_approved (5 rows). The unclassified-products gate was skipped because upstream tests failed; it was not independently challenged by this run. Failure counts may overlap. The harness printed PASS changed feed blocked by. The isolated negative check did not invoke publishing; no post-run serving-table checksum was recorded. Cortex is not yet tested.
