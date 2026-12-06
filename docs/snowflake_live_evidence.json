@@ -177,5 +177,16 @@
       "controlled_latest_period_before_after": false,
       "decision": "Retain baseline live view; use deterministic application-level date controls instead of further prompt iterations."
     }
+  },
+  "serving_coverage": {
+    "first_reporting_month": "2024-01-31",
+    "last_reporting_month": "2025-12-31",
+    "distinct_months": 24,
+    "displayed_query_ms": 787,
+    "role": "SAAS_PORTFOLIO_READER",
+    "source": "User-executed Snowsight worksheet screenshot"
+  },
+  "streamlit": {
+    "status": "implementation added; live deployment and runtime checks pending"
   }
 }
