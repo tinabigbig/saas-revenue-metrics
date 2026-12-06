@@ -1,6 +1,6 @@
 # Native Snowflake finance analytics demo
 
-**Scope:** synthetic data only; use an isolated trial account. No Snowflake credentials in GitHub. This guide describes implementation, not yet verified live results.
+**Scope:** synthetic data only; use an isolated trial account. No Snowflake credentials in GitHub. See the live validation record below for verified results and remaining tests.
 
 ## 1. Trial and cost guard
 Sign up at https://signup.snowflake.com/ or use your own existing trial. Do not add billing information solely for this demo. Check trial balance and Cortex availability. In a Snowsight SQL worksheet run snowflake/bootstrap.sql, then uncomment the two GRANT ROLE statements and substitute your actual login (quote the identifier if necessary). The script creates an XS warehouse, 60s auto-suspend, 120s statement timeout, and a five-credit warehouse monitor. Resource monitors do not cap Cortex/serverless charges and are not exact hard caps. Never run against employer data. Do not reuse these names for unrelated objects.
@@ -49,3 +49,8 @@ Record question, generated SQL, expected and actual result, outcome, model/regio
 The local snowflake_evidence.json records the real test counts only after the run passes. Share that file or terminal output with secrets removed. Use snowflake/cost_monitor.sql to inspect credit consumption and suspend the demo warehouse. ACCOUNT_USAGE data may lag. Unset DBT_ENV_SECRET_SF_KEY_PASSPHRASE and keep the encrypted key private. Remove demo resources and keys when no longer needed.
 
 References: [Snowflake trial](https://docs.snowflake.com/en/user-guide/admin-trial-account), [resource monitors](https://docs.snowflake.com/en/user-guide/resource-monitors), [dbt Snowflake setup](https://docs.getdbt.com/docs/local/connect-data-platform/snowflake-setup), [semantic views](https://docs.snowflake.com/en/sql-reference/sql/create-semantic-view), [Cortex Analyst](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst).
+
+## Live validation record — December 5, 2026 (Toronto)
+User-executed Cloud Shell output confirmed key-pair authentication with the dedicated service user, dbt debug success, DuckDB build 44/44, seven independent finance checks, and the native Snowflake build 44/44 (16 models, 3 seeds, 25 tests; 13.83 seconds). Raw loads: subscriptions 619, invoices 4392, acquired contracts 30, usage 2484 (7525 source rows). All eight marts matched DuckDB on 5952 rows at the comparator's defined tolerance. Native semantic queries as READER returned ARR CAD 13,209,540, NRR 0.883678488505 and net billings CAD 22,334,916.15 for 2024–2025. All-month billings from the independent check were CAD 29,301,348.15, a different date scope.
+
+The reader's attempted RAW subscription query was denied with Snowflake error 002003 / SQLSTATE 02000, naming the protected schema and reader role. The initial smoke script did not recognize that state and exited without writing its evidence JSON. The correction checks the exact error signature and first confirms that the protected relation exists and is readable under the builder role; unrelated compilation errors are not accepted as a pass. Regression tests added; live retest pending. No credentials or account identifiers recorded. Cortex and live changed-feed validation remain untested.

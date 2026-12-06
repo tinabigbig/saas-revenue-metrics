@@ -33,3 +33,21 @@ def test_invalid_header(tmp_path):
     (tmp_path/"usage.csv").write_text("wrong,usage_month,credits\na,2025-01-01,1\n")
     with pytest.raises(ValueError):
         read_feed(tmp_path,"usage")
+
+from snowflake.connector.errors import ProgrammingError
+from scripts.snowflake_smoke import is_expected_raw_denial
+
+RAW_DENIAL = ("SQL compilation error: Schema 'SAAS_PORTFOLIO.RAW' does not exist or not authorized. "
+              "Your primary role SAAS_PORTFOLIO_READER must have USAGE or any other privilege granted on SCHEMA SAAS_PORTFOLIO.RAW.")
+
+@pytest.mark.parametrize("errno,state,msg,expected", [
+    (2003,"02000",RAW_DENIAL,True),
+    (2003,"02000",RAW_DENIAL.replace("SAAS_PORTFOLIO.RAW","SAAS_PORTFOLIO.OTHER"),False),
+    (2003,"02000",RAW_DENIAL.replace("SAAS_PORTFOLIO_READER","SAAS_PORTFOLIO_BUILDER"),False),
+    (2003,"02000","Object does not exist",False),
+    (1003,"42000","SQL syntax error",False),
+    (2003,"42000",RAW_DENIAL,False),
+    (2004,"02000",RAW_DENIAL,False),
+])
+def test_expected_raw_denial(errno,state,msg,expected):
+    assert is_expected_raw_denial(ProgrammingError(msg=msg,errno=errno,sqlstate=state)) is expected

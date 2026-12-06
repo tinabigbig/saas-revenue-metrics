@@ -19,8 +19,22 @@ def run_dbt(target, schema="BUILD", raw="RAW"):
     run=subprocess.run(cmd,env=env,cwd=ROOT)
     return run.returncode
 
+def is_expected_raw_denial(exc):
+    """Only accept the observed denial for the exact protected schema and role."""
+    msg = str(exc).upper()
+    return (
+        exc.errno == 2003
+        and exc.sqlstate == "02000"
+        and "SCHEMA 'SAAS_PORTFOLIO.RAW' DOES NOT EXIST OR NOT AUTHORIZED" in msg
+        and "PRIMARY ROLE SAAS_PORTFOLIO_READER MUST HAVE USAGE" in msg
+    )
+
 def publish_and_test(cloud,duck):
     with cloud.cursor() as cur:
+        # Positive control: prove the protected relation exists and is readable by BUILDER.
+        cur.execute("SELECT COUNT(*) FROM SAAS_PORTFOLIO.RAW.SUBSCRIPTIONS")
+        if cur.fetchone()[0] <= 0:
+            raise AssertionError("Protected RAW fixture is empty")
         cur.execute((ROOT/"snowflake/publish_monthly.sql").read_text())
         cur.execute((ROOT/"snowflake/semantic_view.sql").read_text())
         cur.execute("GRANT SELECT ON TABLE SAAS_PORTFOLIO.SERVING.FINANCE_MONTHLY TO ROLE SAAS_PORTFOLIO_READER")
@@ -43,7 +57,7 @@ def publish_and_test(cloud,duck):
             try:
                 cur.execute("SELECT COUNT(*) FROM SAAS_PORTFOLIO.RAW.SUBSCRIPTIONS")
             except ProgrammingError as exc:
-                if exc.sqlstate not in {"42501","42000","42S02"}:
+                if not is_expected_raw_denial(exc):
                     raise
                 print("PASS reader denied raw access",flush=True)
             else:
