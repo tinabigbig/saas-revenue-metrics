@@ -1,0 +1,39 @@
+{
+  "source": "User-supplied Cloud Shell terminal output; sanitized transcription, not an independent remote execution by the assistant",
+  "date_toronto": "2026-12-05",
+  "tested_commit": "63796b7d4507978dc5319e16e01d2ab4dc9c57fa",
+  "raw_counts": {
+    "subscriptions": 619,
+    "invoices": 4392,
+    "acq_contracts": 30,
+    "usage": 2484
+  },
+  "dbt_status_counts": {
+    "success": 19,
+    "pass": 25
+  },
+  "snowflake_dbt_elapsed_seconds": 12.59,
+  "dbt_errors": 0,
+  "dbt_warnings": 0,
+  "dbt_skips": 0,
+  "mart_row_counts": {
+    "fct_arr_monthly": 4978,
+    "fct_arr_bridge": 24,
+    "fct_contract_acv": 619,
+    "fct_billings_monthly": 36,
+    "rpt_billings_vs_arr": 24,
+    "fct_renewals": 235,
+    "fct_nrr": 13,
+    "fct_usage_monthly": 23
+  },
+  "semantic_and_access_passes": 4,
+  "semantic_values": {
+    "arr_cad_dec_2025": "13209540.0000000000",
+    "nrr_dec_2025": "0.883678488505",
+    "net_billings_cad_2024_2025": "22334916.1500"
+  },
+  "raw_access_denied": true,
+  "smoke_result": "PASS live Snowflake integration (Cortex excluded)",
+  "live_changed_feed": "not tested",
+  "cortex": "not tested"
+}
