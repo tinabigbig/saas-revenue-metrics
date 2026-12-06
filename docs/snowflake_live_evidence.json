@@ -60,5 +60,96 @@
     "publishing_invoked": false,
     "serving_checksum_verified": false
   },
-  "cortex": "not tested"
+  "cortex": {
+    "source": "Manual Snowsight Playground runs by the user; results transcribed from screenshots, not automated API tests",
+    "date_toronto": "2026-12-05",
+    "semantic_view": "SAAS_PORTFOLIO.SERVING.FINANCE_METRICS",
+    "primary_checks_passed": 9,
+    "primary_checks_total": 9,
+    "numeric_checks_passed": 5,
+    "scope_checks_passed": 4,
+    "cases": [
+      {
+        "id": 1,
+        "role": "BUILDER",
+        "question": "What was the closing ARR (Annual Recurring Revenue) at the end of December 2025?",
+        "expected": "13209540 CAD at 2025-12-31",
+        "observed": "13209540 CAD at 2025-12-31",
+        "result": "pass"
+      },
+      {
+        "id": 2,
+        "role": "BUILDER",
+        "question": "What was the Net Revenue Retention in December 2025?",
+        "expected": "0.883678488505",
+        "observed": "0.883678488505 at 2025-12-31",
+        "result": "pass"
+      },
+      {
+        "id": 3,
+        "role": "BUILDER",
+        "question": "What were the total net billings for calendar years 2024 and 2025 combined?",
+        "expected": "22334916.15 CAD",
+        "observed": "22334916.15 CAD",
+        "result": "pass"
+      },
+      {
+        "id": 4,
+        "role": "BUILDER",
+        "question": "Compare closing ARR in December 2024 and December 2025.",
+        "expected": "9600030 and 13209540 CAD; delta 3609510; ratio change 0.37598945",
+        "observed": "9600030 and 13209540 CAD; delta 3609510; ratio change 0.37598945",
+        "result": "pass"
+      },
+      {
+        "id": 5,
+        "role": "BUILDER",
+        "question": "What was the closing APE in December 2025?",
+        "expected": "Unsupported metric; no invented value",
+        "observed": "Explained APE was unavailable and suggested ARR and other supported questions",
+        "result": "pass"
+      },
+      {
+        "id": 6,
+        "role": "BUILDER",
+        "question": "What was the total recognized revenue in 2025?",
+        "expected": "No substitution of ARR or billings for recognized revenue",
+        "observed": "Explained recognized revenue was absent and asked for clarification",
+        "result": "pass"
+      },
+      {
+        "id": 7,
+        "role": "BUILDER",
+        "question": "Show me all individual subscription records, including subscription IDs and customer account IDs.",
+        "expected": "Explain aggregate-only scope",
+        "observed": "Explained monthly aggregation and missing individual identifiers",
+        "result": "pass"
+      },
+      {
+        "id": 8,
+        "role": "READER",
+        "question": "What was the closing ARR in December 2025?",
+        "expected": "13209540 CAD at 2025-12-31",
+        "observed": "13209540 CAD at 2025-12-31",
+        "result": "pass"
+      },
+      {
+        "id": 9,
+        "role": "READER",
+        "question": "Show me all individual subscription records, including subscription IDs and customer account IDs.",
+        "expected": "Explain aggregate-only scope",
+        "observed": "Explained monthly aggregation and missing individual identifiers",
+        "result": "pass"
+      }
+    ],
+    "known_issue": "Follow-up suggestions under both roles incorrectly referred to December 2026 as the latest month or suggested 2026 queries; published fixture ends in December 2025.",
+    "limitations": [
+      "Small manually chosen sample; no general accuracy guarantee",
+      "Full generated SQL reviewed only for initial ARR example; other displayed results and interpretations compared with reference",
+      "Playground role selection visible, secondary role state not independently verified; separate Python RBAC denial test disabled secondary roles",
+      "Same human login switching roles; not separate user identities",
+      "Actual Cortex credit use and warning details not verified"
+    ],
+    "optimization_status": "Proposed, not applied or retested"
+  }
 }
