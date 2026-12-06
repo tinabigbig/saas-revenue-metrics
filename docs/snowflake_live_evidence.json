@@ -150,6 +150,32 @@
       "Same human login switching roles; not separate user identities",
       "Actual Cortex credit use and warning details not verified"
     ],
-    "optimization_status": "Proposed, not applied or retested"
+    "optimization_status": "Two draft iterations manually tested; not deployed. Suggestion defect remains.",
+    "optimization": {
+      "source": "User-supplied Semantic Studio screenshots",
+      "draft_1": {
+        "latest_arr": {
+          "result": "pass",
+          "reporting_month": "2025-12-31",
+          "arr_cad": "13209540",
+          "logic": "ORDER BY reporting_month DESC NULLS LAST LIMIT 1"
+        },
+        "out_of_range": "partial: no rows, coverage not explained",
+        "subscription_scope": "pass",
+        "suggestion_dates": "fail: 2026 suggestions",
+        "billings_regression": {
+          "result": "pass",
+          "net_billings_cad": "22334916.15"
+        }
+      },
+      "draft_2": {
+        "out_of_range": "partial: no rows, coverage not explained",
+        "subscription_scope": "pass",
+        "suggestion_dates": "fail: 2026 suggestions"
+      },
+      "deployed": false,
+      "controlled_latest_period_before_after": false,
+      "decision": "Retain baseline live view; use deterministic application-level date controls instead of further prompt iterations."
+    }
   }
 }
